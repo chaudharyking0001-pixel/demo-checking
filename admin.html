@@ -432,6 +432,14 @@
           </div>
 
           <div class="form-group" style="margin-top:10px; padding:10px; background:rgba(255,255,255,0.03); border-radius:10px; border:1px solid var(--border)">
+            <div style="font-size:.9rem; font-weight:700; margin-bottom:8px">🎟️ Coupon Management</div>
+            <div class="form-row">
+              <input class="form-input" id="setCouponCode" placeholder="COUPON CODE (e.g. SAVE50)"/>
+              <input class="form-input" type="number" id="setDiscount" placeholder="Discount Amount (₹)"/>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:10px; padding:10px; background:rgba(255,255,255,0.03); border-radius:10px; border:1px solid var(--border)">
             <div style="display:flex; align-items:center; justify-content:space-between">
                <div>
                  <div style="font-size:.9rem; font-weight:700">🎧 Live Agent Support</div>
@@ -892,6 +900,8 @@ function loadSettingsForm(){
   document.getElementById('setWA').value        = siteSettings.wa        || '';
   document.getElementById('setEmail').value     = siteSettings.email     || '';
   document.getElementById('setHeroBadge').value = siteSettings.heroBadge || '';
+  document.getElementById('setCouponCode').value= siteSettings.couponCode || '';
+  document.getElementById('setDiscount').value  = siteSettings.discount || '';
   document.getElementById('setAgentLive').checked = !!siteSettings.agentLive;
   document.getElementById('newUsername').value  = creds.user             || '';
 }
@@ -902,6 +912,8 @@ function saveSettings(){
   siteSettings.wa        = document.getElementById('setWA').value;
   siteSettings.email     = document.getElementById('setEmail').value;
   siteSettings.heroBadge = document.getElementById('setHeroBadge').value;
+  siteSettings.couponCode= document.getElementById('setCouponCode').value;
+  siteSettings.discount  = Number(document.getElementById('setDiscount').value);
   siteSettings.agentLive = document.getElementById('setAgentLive').checked;
   setData('sd_settings', siteSettings);
   syncToMain();

@@ -861,6 +861,11 @@
         <option>1 Year</option>
       </select>
     </div>
+    <div class="form-group">
+      <label>Coupon Code</label>
+      <input type="text" id="couponCode" placeholder="Enter coupon (optional)" oninput="applyDiscount()"/>
+    </div>
+    <div id="priceDisplay" style="margin-bottom:15px; font-weight:700"></div>
     <button class="btn-primary" style="width:100%;margin-top:8px" onclick="submitOrder()">Send Order via WhatsApp ✉️</button>
   </div>
 </div>
@@ -958,13 +963,33 @@
   function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
   function closeModalOutside(e) { if (e.target.id === 'modalOverlay') closeModal(); }
 
+  function applyDiscount() {
+    const code = document.getElementById('couponCode').value.trim();
+    const svcName = document.getElementById('orderService').value;
+    const priceMatch = svcName.match(/₹(\d+)/);
+    if (!priceMatch) return;
+
+    let basePrice = Number(priceMatch[1]);
+    const display = document.getElementById('priceDisplay');
+
+    if (code === settings.couponCode && settings.discount) {
+      const finalPrice = Math.max(0, basePrice - settings.discount);
+      display.innerHTML = `Final Price: ₹${finalPrice} <span style="color:#22c55e">(Discount applied!)</span>`;
+    } else {
+      display.innerHTML = `Price: ₹${basePrice}`;
+    }
+  }
+
   function submitOrder() {
     const name = document.getElementById('orderName').value.trim();
     const phone = document.getElementById('orderPhone').value.trim();
     const service = document.getElementById('orderService').value;
     const duration = document.getElementById('orderDuration').value;
+    const code = document.getElementById('couponCode').value.trim();
+
     if (!name || !phone) { alert('Please fill your name and WhatsApp number!'); return; }
-    const msg = encodeURIComponent(`Hello! I want to order:\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n📦 Service: ${service}\n⏳ Duration: ${duration}\n\nPlease confirm my order. Thank you!`);
+
+    const msg = encodeURIComponent(`Hello! I want to order:\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n📦 Service: ${service}\n⏳ Duration: ${duration}\n🎟️ Coupon: ${code || 'None'}\n\nPlease confirm my order. Thank you!`);
     window.open(`https://wa.me/${waNum}?text=${msg}`, '_blank');
     closeModal();
   }
